@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>დამრიგებლის ციფრული რესურსების ჰაბი | Teacher Homeroom Toolkit</title>
+  <meta name="description" content="კომპლექსური, პრაქტიკული და თანამედროვე ციფრული ინსტრუმენტარიუმი ქართველი დამრიგებლებისთვის: 10-თვიანი გეგმები, 21-ე საუკუნის 4C უნარები, ვიდეო-ანიმაციები და მზა შაბლონები.">
+  
+  <!-- Google Fonts: Inter & Noto Sans Georgian -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-light: #e0e7ff;
+      --secondary: #0ea5e9;
+      --accent: #10b981;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-glass: rgba(30, 41, 59, 0.85);
+      --bg-input: #334155;
+      
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dark: #1e293b;
+      
+      --border: rgba(255, 255, 255, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+      --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Georgian', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.18) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.12) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header & Hero */
+    header {
+      padding: 3rem 0 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1.2rem;
+      background: rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(99, 102, 241, 0.5);
+      border-radius: 9999px;
+      color: #a5b4fc;
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(8px);
+      animation: pulseBadge 3s infinite;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+    }
+
+    h1.hero-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 40%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    p.hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 820px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* Stats Ribbon */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.5);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .stat-num {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #818cf8;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Controls: Search & Filters */
+    .controls-section {
+      position: sticky;
+      top: 1rem;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .controls-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.85rem 1rem 0.85rem 3rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.3);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.3rem;
+      height: 1.3rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .filter-btn {
+      padding: 0.65rem 1.25rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .filter-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    }
+
+    .counter-info {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1.75rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .cat-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+    }
+
+    .cat-plan { background: rgba(99, 102, 241, 0.25); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.4); }
+    .cat-skill { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .cat-template { background: rgba(245, 158, 11, 0.25); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+    .card-body h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+      line-height: 1.35;
+    }
+
+    .card-body p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag-item {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .read-time {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 500;
+    }
+
+    .btn-read {
+      padding: 0.6rem 1.15rem;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-read:hover {
+      background: var(--primary-hover);
+      transform: translateX(3px);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+
+    /* Modal Overlay & Article Viewer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-container {
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .modal-backdrop.active .modal-container {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    .modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .modal-emoji {
+      font-size: 2.75rem;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .modal-title-text h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .modal-meta {
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .btn-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--text-muted);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.3rem;
+      transition: var(--transition);
+    }
+
+    .btn-close:hover {
+      background: rgba(239, 68, 68, 0.25);
+      color: #ef4444;
+    }
+
+    .modal-body {
+      padding: 2rem;
+      overflow-y: auto;
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .modal-section {
+      margin-bottom: 2rem;
+    }
+
+    .modal-section h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #818cf8;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.5rem;
+    }
+
+    .modal-section ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .modal-section ul li {
+      position: relative;
+      padding-left: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .modal-section ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0.5rem;
+      color: var(--primary);
+      font-size: 1.3rem;
+    }
+
+    /* Visual Callout Boxes */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 1.2rem;
+      margin: 1.25rem 0;
+      border-left: 4px solid;
+      backdrop-filter: blur(8px);
+    }
+
+    .callout-tip {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
+
+    .callout-warning {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+
+    .callout-media {
+      background: rgba(14, 165, 233, 0.1);
+      border-color: #0ea5e9;
+      color: #bae6fd;
+    }
+
+    .callout-media a {
+      color: #38bdf8;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .callout-media a:hover {
+      color: #7dd3fc;
+    }
+
+    .template-box {
+      background: #0f172a;
+      border: 1px dashed rgba(99, 102, 241, 0.5);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.925rem;
+      color: #38bdf8;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin-top: 1rem;
+      line-height: 1.5;
+    }
+
+    .modal-footer {
+      padding: 1.25rem 2rem;
+      border-top: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 0.85rem;
+    }
+
+    .btn-action {
+      padding: 0.65rem 1.3rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 1px solid var(--border);
+    }
+
+    .btn-copy { background: #10b981; color: #ffffff; border-color: #10b981; }
+    .btn-copy:hover { background: #059669; transform: translateY(-2px); }
+
+    .btn-print { background: rgba(255, 255, 255, 0.1); color: var(--text-main); }
+    .btn-print:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      z-index: 200;
+      background: #10b981;
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #818cf8;
+      text-decoration: none;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .controls-section, header, footer, .btn-close, .modal-footer, .filter-pills {
+        display: none !important;
+      }
+      .modal-backdrop {
+        position: static !important;
+        background: transparent !important;
+        opacity: 1 !important;
+      }
+      .modal-container {
+        border: none !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+      }
+      .template-box {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header / Hero -->
+    <header>
+      <div class="badge-top">
+        ✨ Teacher Homeroom Toolkit 2026-2027
+      </div>
+      <h1 class="hero-title">დამრიგებლის ციფრული რესურსების ჰაბი</h1>
+      <p class="hero-subtitle">
+        სრული, მზა და პრაქტიკული ციფრული ინსტრუმენტარიუმი ქართველი დამრიგებლებისთვის. 
+        მოიცავს 10-თვიან კალენდარულ გეგმებს, 4C უნარების მოდულებს, მედია/ანიმაციის ლინკებსა და მზა შაბლონებს.
+      </p>
+    </header>
+
+    <!-- Stats Ribbon -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total">18</div>
+        <div class="stat-label">სრული რესურსი</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10</div>
+        <div class="stat-label">თვიური გეგმა (სექტემბერი-ივნისი)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">21-ე საუკუნის 4C მოდული</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">მზა სამუშაო შაბლონი</div>
+      </div>
+    </div>
+
+    <!-- Controls Section: Search & Filters -->
+    <section class="controls-section">
+      <div class="controls-wrapper">
+        <div class="search-box">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="მოძებნე რესურსი, თემა, საკვანძო სიტყვა (მაგ. ბულინგი, ქარტია, SMART)...">
+        </div>
+        
+        <div class="filter-pills">
+          <button class="filter-btn active" data-category="all">
+            <span>🌐</span> ყველა
+          </button>
+          <button class="filter-btn" data-category="plan">
+            <span>📅</span> 10-თვიანი გეგმა
+          </button>
+          <button class="filter-btn" data-category="skill">
+            <span>💡</span> 21-ე საუკუნის უნარები
+          </button>
+          <button class="filter-btn" data-category="template">
+            <span>📑</span> შაბლონები & ინსტრუმენტები
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Counter Info -->
+    <div class="counter-info" id="counterInfo">
+      ნაჩვენებია 18 რესურსი 18-დან
+    </div>
+
+    <!-- Cards Grid -->
+    <main class="cards-grid" id="cardsGrid">
+      <!-- Rendered dynamically -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 დამრიგებლის ციფრული რესურსების ჰაბი (Teacher Homeroom Toolkit)</p>
+      <p style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.8;">
+        შექმნილია EdTech Specialist & Senior Full-Stack Developer-ის მიერ | 100% CORS-Free & Local File Ready
+      </p>
+    </footer>
+  </div>
+
+  <!-- Modal Article Viewer -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-emoji" id="modalEmoji">📅</div>
+          <div class="modal-title-text">
+            <h2 id="modalTitle">სათაური</h2>
+            <div class="modal-meta">
+              <span class="cat-tag" id="modalBadge">კატეგორია</span>
+              <span class="read-time" id="modalTime">⏱️ 5 წთ</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-close" id="btnCloseModal" title="დახურვა">✕</button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <!-- Content inserted dynamically -->
+      </div>
+
+      <div class="modal-footer">
+        <div class="action-btns">
+          <button class="btn-action btn-copy" id="btnCopyTemplate">
+            <span>📋</span> შაბლონის კოპირება
+          </button>
+          <button class="btn-action btn-print" id="btnPrintModal">
+            <span>🖨️</span> დაბეჭდვა / PDF
+          </button>
+        </div>
+        <button class="btn-action btn-print" id="btnCloseFooter">დახურვა</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span>✅</span> ტექსტი წარმატებით დაკოპირდა!
+  </div>
+
+  <!-- DATA STORE & CLIENT LOGIC -->
+  <script>
+    const RESOURCE_DATA = [
+      {
+        id: "sep-01",
+        title: "სექტემბერი: ადაპტაცია, კლასის ქარტია და გუნდის შეკვრა",
+        category: "plan",
+        categoryLabel: "10-თვიანი გეგმა",
+        emoji: "🎒",
+        readTime: "7 წთ",
+        summary: "სასწავლო წლის დაწყება, პოზიტიური კლიმატის ჩამოყალიბება, Ice-breaker თამაშები და კლასის ქარტიის შეთანხმება.",
+        tags: ["#სექტემბერი", "#ქარტია", "#გუნდისშეკვრა", "#SEL"],
+        goals: [
+          "მოსწავლეებში უსაფრთხო, მიმღებლური და პოზიტიური გარემოს განცდის შექმნა.",
+          "მოსწავლეთა ჩართულობით კლასის საერთო ღირებულებებისა და ქცევის წესების (კლასის ქარტია) შეთანხმება.",
+          "ახალი სასწავლო წლისთვის გუნდური სულისკვეთების (Team Building) გაძლიერება."
+        ],
+        resourcesNeeded: ["A1 ფორმატის ქაღალდი / Flipchart", "ფერადი სტიკერები (Post-it)", "მარკერები", "ყინულის გატეხვის (Ice-breaker) ბარათები"],
+        teacherSteps: [
+          "კვირა 1: ყინულის გატეხვის თამაში 'ორი ჭეშმარიტება და ერთი ტყუილი' ან 'ჩემი ფავორიტი ნივთის ისტორია'. მოსწავლეები 3-კაციან ჯგუფებში უზიარებენ ერთმანეთს ზაფხულის შთაბეჭდილებებს.",
+          "კვირა 2: ჯგუფური ბრეინშტორმინგი 'ჩვენი იდეალური კლასი'. მოსწავლეები აფორმირებენ საერთო მოლოდინებს.",
+          "კვირა 3: კლასის ქარტიის შემუშავება. მოსწავლეები წერენ წესებს პოზიტიური ფორმულირებით (მაგ. 'ვუსმენთ ერთმანეთს ყურადღებით').",
+          "კვირა 4: ქარტიის ხელმოწერის საზეიმო ცერემონია. ყველა მოსწავლე და დამრიგებელი ქარტიის პოსტერზე ტოვებს ხელის ანაბეჭდს ან ხელმოწერას."
+        ],
+        discussionPrompts: [
+          "როგორი უნდა იყოს კლასი, სადაც ყოველდღე სიხარულით მოვალთ?",
+          "რას ველოდებით ერთმანეთისგან და დამრიგებლისგან ამ სასწავლო წელს?",
+          "როგორ მოვიქცეთ, თუ ვინმე შემთხვევით დაარღვევს ჩვენს შეთანხმებას?"
+        ],
+        teacherTip: "არასოდეს დააწესოთ წესები ერთპიროვნულად! როდესაც მოსწავლეები თვითონ იღებენ მონაწილეობას წესების შექმნაში, მათი პასუხისმგებლობა და წესების დაცვის ხარისხი 3-ჯერ იზრდება.",
+        warningNote: "მოერიდეთ უარყოფითი ფორმულირებების გამოყენებას (მაგ. 'არ იხმაურო', 'არ დაიგვიანო'). შეცვალეთ ისინი მოქმედებითი წესებით: 'ვსაუბრობთ რიგრიგობით', 'მოვდივართ დროულად'.",
+        mediaLinks: [
+          { title: "TED-Ed: How to build a positive classroom community", url: "https://www.youtube.com/watch?v=0hV63T9VlGo" },
+          { title: "Lottie Animation: Teamwork & Icebreakers in School", url: "https://lottiefiles.com/search?q=teamwork" },
+          { title: "Google Slides: კლასის ქარტიის მზა საპრეზენტაციო შაბლონი", url: "https://docs.google.com/presentation" }
+        ],
+        template: `==================================================
+        ჩვენი კლასის შეთანხმება (ქარტია)
+==================================================
+სასწავლო წელი: 2026-2027 | კლასი: _______
+
+ჩვენ, _______ კლასის მოსწავლეები და დამრიგებელი, ვთანხმდებით:
+
+1. პატივისცემა: _____________________________________
+2. თანამშრომლობა: __________________________________
+3. მხარდაჭერა: ______________________________________
+4. პასუხისმგებლობა: _________________________________
+
+ხელმოწერები:
+[ მოსწავლეთა ხელმოწერები ]        [ დამრიგებლის ხელმოწერა ]`
+      },
+      {
+        id: "oct-02",
+        title: "ოქტომბერი: ციფრული წიგნიერება, კიბერჰიგიენა და AI ეთიკა",
+        category: "plan",
+        categoryLabel: "10-თვიანი გეგმა",
+        emoji: "🔒",
+        readTime: "8 წთ",
+        summary: "უსაფრთხოება ონლაინ სივრცეში, ციფრული ნაკვალევის ანალიზი, ფიშინგის ამოცნობა და AI-ს პასუხისმგებლიანი გამოყენება.",
+        tags: ["#ოქტომბერი", "#კიბერჰიგიენა", "#AIეთიკა", "#ციფრულიწიგნიერება"],
+        goals: [
+          "პირადი მონაცემების დაცვისა და კიბერჰიგიენის ჩვევების ჩამოყალიბება.",
+          "ციფრული ნაკვალევის (Digital Footprint) და ონლაინ რეპუტაციის მნიშვნელობის გააზრება.",
+          "ხელოვნური ინტელექტის (AI) ინსტრუმენტების ეთიკური და პასუხისმგებლიანი გამოყენება."
+        ],
+        resourcesNeeded: ["ინტერაქტიული დაფა / პროექტორი", "კიბერუსაფრთხოების ქეისების ბარათები", "სამუშაო ფურცლები"],
+        teacherSteps: [
+          "კვირა 1: 'ჩემი ციფრული ნაკვალევი' – დისკუსია. კითხვა: 'ის, რასაც დღეს აქვეყნებ, იქნებოდა თუ არა მისაღები 5 წლის შემდეგ გასაუბრებაზე?'",
+          "კვირა 2: პრაქტიკუმი 'ძლიერი პაროლი და 2FA ავტორიზაცია'. მოსწავლეები ქმნიან ფრაზულ პაროლებს და ეცნობიან ფიშინგის ამოცნობის ხერხებს.",
+          "კვირა 3: ონლაინ ბულინგი და ეთიკური კომუნიკაცია. ქეისების განხილვა მცირე ჯგუფებში.",
+          "კვირა 4: დისკუსია 'AI და აკადემიური კეთილსინდისიერება'. განისაზღვრება ოქროს წესი: AI არის ასისტენტი იდეებისთვის და არა დავალების კოპირების საშუალება."
+        ],
+        discussionPrompts: [
+          "რა განსხვავებაა საჯარო და პირად ინფორმაციას შორის ინტერნეტში?",
+          "როგორ უნდა მოვიქცეთ, თუ ეჭვმიტანილ ლინკს ან ფიშინგ შეტყობინებას მივიღებთ?",
+          "სად გადის ზღვარი AI-სგან დახმარების მიღებასა და პლაგიატს შორის?"
+        ],
+        teacherTip: "გამოიყენეთ სოციალური ქსელების რეალური ქეისები. მოსწავლეები უკეთ სწავლობენ, როდესაც აანალიზებენ რეალურ სიტუაციებს და არა მშრალ წესებს.",
+        warningNote: "არასოდეს მოსთხოვოთ მოსწავლეებს თავიანთი რეალური პაროლების დასახელება საკლასო ოთახში! გამოიყენეთ მხოლოდ სიმულაციური მაგალითები.",
+        mediaLinks: [
+          { title: "TED-Ed Animation: Your Digital Footprint Matters", url: "https://www.youtube.com/watch?v=Otth-9Jld3g" },
+          { title: "Google Safety Center: Cyber Hygiene for Students", url: "https://safety.google/" },
+          { title: "Common Sense Education: Digital Citizenship Curriculum", url: "https://www.commonsense.org/education/digital-citizenship" }
+        ],
+        template: `==================================================
+      მოსწავლის კიბერჰიგიენის ჩექლისტი
+==================================================
+[ ] ჩემი პაროლი შეიცავს მინიმუმ 12 სიმბოლოს (ასოები, ციფრები, სიმბოლოები).
+[ ] არავის ვუზიარებ ჩემს პაროლებს, გარდა მშობლებისა.
+[ ] ჩართული მაქვს ორეტაპიანი ავტორიზაცია (2FA).
+[ ] არ ვაჭერ ეჭვმიტანილ ლინკებსა და უცნობ გზავნილებს.
+[ ] სოციალურ ქსელში ფოტოს გამოქვეყნებამდე ვეკითხები მასზე გამოსახულ პირს.
+[ ] AI ინსტრუმენტებს ვიყენებ სწავლისთვის და არა დავალების უტვინოდ კოპირებისთვის.`
+      },
+      {
+        id: "nov-03",
+        title: "ნოემბერი: ემპათია, ბულინგის პრევენცია და კონფლიქტების მართვა",
+        category: "plan",
+        categoryLabel: "10-თვიანი გეგმა",
+        emoji: "❤️",
+        readTime: "9 წთ",
+        summary: "ემპათიის გაღრმავება, ბულინგის ფორმების ამოცნობა, Upstander-ის როლი (4D სტრატეგია) და კონფლიქტების მართვა 'მე-შეტყობინებებით'.",
+        tags: ["#ნოემბერი", "#ემპათია", "#ანტიბულინგი", "#Upstander", "#SEL"],
+        goals: [
+          "მოსწავლეებში ემპათიისა და სხვისი პერსპექტივის გაგების უნარის გაღრმავება.",
+          "ბულინგის ფორმების (ფიზიკური, ვერბალური, სოციალური, კიბერბულინგი) ამოცნობა და 'დამკვირვებლის' პასუხისმგებლობა.",
+          "კონფლიქტების კონსტრუქციულად გადაჭრის გზების შესწავლა ('მე-შეტყობინებები')."
+        ],
+        resourcesNeeded: ["როლური თამაშების სცენარები", "ემპათიის რუკის შაბლონები", "მადლიერების ყუთი (Gratitude Box)"],
+        teacherSteps: [
+          "კვირა 1: 'ჩადექი სხვის ფეხსაცმელში' – ემპათიის გაკვეთილი. ემპათიის რუკის შევსება პერსონაჟის განცდებზე.",
+          "კვირა 2: ბულინგი თუ ხუმრობა? საზღვრების დადგენა. ოქროს წესი: 'თუ ორივეს არ ეცინება, ეს ხუმრობა არ არის!'",
+          "კვირა 3: Upstander-ის სტრატეგია (4D მოდელი: Direct, Distract, Delegate, Delay).",
+          "კვირა 4: 'მე-შეტყობინებების' ტექნიკა კონფლიქტისას. ფორმულა: 'როდესაც შენ [მოქმედება], მე ვგრძნობ [ემოცია], რადგან [მიზეზი]. მირჩევნია, რომ [თხოვნა].'"
+        ],
+        discussionPrompts: [
+          "რა განსხვავებაა უბრალო კამათსა და სისტემატურ ბულინგს შორის?",
+          "რატომ არის დუმილი ბულინგის დროს მოძალადის ირიბი მხარდაჭერა?",
+          "როგორ შეგვიძლია დავეხმაროთ თანაკლასელს, რომელიც ჩაკეტილია?"
+        ],
+        teacherTip: "შექმენით ანონიმური 'ნდობის ყუთი' საკლასო ოთახში, სადაც მოსწავლეები შეძლებენ დაწერონ თავიანთი წუხილები, თუ საჯაროდ თქმა ერიდებათ.",
+        warningNote: "ბულინგის შემთხვევის გამოვლენისას არასოდეს მოაწყოთ საჯარო 'სასამართლო' კლასის წინაშე! დაელაპარაკეთ მხარეებს ცალ-ცალკე ინდივიდუალურ შეხვედრებზე.",
+        mediaLinks: [
+          { title: "TED-Ed: To Stop Bullying, Be an Upstander", url: "https://www.youtube.com/watch?v=EisZTB4X_eU" },
+          { title: "StopBullying.gov Educational Videos", url: "https://www.stopbullying.gov/" },
+          { title: "Lottie Animation: Empathy & Friendship", url: "https://lottiefiles.com/search?q=empathy" }
+        ],
+        template: `==================================================
+           კონფლიქტის გადაჭრის ბარათი
+==================================================
+1. რა მოხდა? (ფაქტები ემოციების გარეშე):
+   ________________________________________________
+
+2. ჩემი "მე-შეტყობინება":
+   "მე ვგრძნობ __________________________________
+    როდესაც _____________________________________
+    რადგან ______________________________________.
+    გთხოვ _______________________________________."
+
+3. საერთო შეთანხმება:
+   ________________________________________________`
+      },
+      {
+        id: "dec-04",
+        title: "დეკემბერი: შუალედური რეფლექსია, თვითშეფასება და მიღწევების აღნიშნვა",
+        category: "plan",
+        categoryLabel: "10-თვიანი გეგმა",
+        emoji: "🌟",
+        readTime: "6 წთ",
+        summary: "პირველი სემესტრის შეჯამება, პროგრესის ანალიზი, 360-გრადუსიანი უკუკავშირი და მადლიერების კულტურა.",
+        tags: ["#დეკემბერი", "#რეფლექსია", "#მადლიერება", "#შეჯამება"],
+        goals: [
+          "მოსწავლეების მიერ საკუთარი აკადემიური და პიროვნული ზრდის რეფლექსია.",
+          "პირველი სემესტრის წარმატებებისა და გამოწვევების ობიექტური შეფასება.",
+          "კლასში მადლიერების, აღიარებისა და პოზიტიური უკუკავშირის გარემოს გაძლიერება."
+        ],
+        resourcesNeeded: ["რეფლექსიის ბარათები", "ფერადი კონვერტები", "მოსწავლეთა პორტფოლიოს საქაღალდეები"],
+        teacherSteps: [
+          "კვირა 1: 'ჩემი 5 დიდი მიღწევა' – ინდივიდუალური რეფლექსია. მოსწავლეები აანალიზებენ სექტემბრიდან დღემდე გადადგმულ ნაბიჯებს.",
+          "კვირა 2: 360-გრადუსიანი უკუკავშირი 'მადლიერების სენდვიჩი' (1 ძლიერი მხარე, 1 რჩევა, 1 შექება).",
+          "კვირა 3: კლასის სემესტრული მიღწევების კედლის (კოლაჟის) შექმნა.",
+          "კვირა 4: 'მადლიერების ფოსტა' – თითოეული მოსწავლე წერს მადლობის ბარათს თანაკლასელისთვის."
+        ],
+        discussionPrompts: [
+          "რა იყო ყველაზე დიდი გამოწვევა ამ სემესტრში და როგორ გადავლახე იგი?",
+          "ვისი მხარდაჭერა დამეხმარა ყველაზე მეტად წარმატების მიღწევაში?",
+          "რა არის ის 1 რამ, რასაც მომავალ სემესტრში უკეთესად გავაკეთებ?"
+        ],
+        teacherTip: "მიეცით მოსწავლეებს საშუალება აღნიშნონ არა მხოლოდ მაღალი ნიშნები, არამედ პიროვნული პროგრესი – მაგალითად, მორიდებული მოსწავლის მიერ გაკვეთილზე პირველად ხელის აწევა.",
+        warningNote: "არ შეადაროთ მოსწავლეები ერთმანეთს! რეფლექსიისას შეადარეთ მოსწავლე მხოლოდ საკუთარ წარსულ ვერსიას.",
+        mediaLinks: [
+          { title: "TED Talk: The Power of Gratitude in Education", url: "https://www.ted.com/talks" },
+          { title: "Canva: Reflection & Portfolio Templates", url: "https://www.canva.com/education/" }
+        ],
+        template: `==================================================
+           სემესტრული რეფლექსიის ბარათი
+==================================================
+მოსწავლე: ____________________ | თარიღი: __________
+
+1. 3 რამ, რაც ყველაზე მეტად მიამაყება ამ სემესტრში:
+   ა) _____________________________________________
+   ბ) _____________________________________________
+   გ) _____________________________________________
+
+2. 1 გამოწვევა, რომელიც წარმატებით გადავლახე:
+   ________________________________________________`
+      },
+      {
+        id: "jan-05",
+        title: "იანვარი: მიზნების დასახვა, SMART კრიტერიუმები და Growth Mindset",
+        category: "plan",
+        categoryLabel: "10-თვიანი გეგმა",
+        emoji: "🎯",
+        readTime: "7 წთ",
+        summary: "ახალი წლის მიზნები, ზრდის აზროვნება (Growth Mindset), SMART ფორმულა და აიზენჰაუერის დროის მატრიცა.",
+        tags: ["#იანვარი", "#SMARTმიზნები", "#GrowthMindset", "#დროისმართვა"],
+        goals: [
+          "SMART (Specific, Measurable, Achievable, Relevant, Time-bound) მიზნების დასახვის ტექნიკის სწავლება.",
+          "Growth Mindset (ზრდის აზროვნება) vs Fixed Mindset კონცეფციის გააზრება.",
+          "დროის ეფექტიანი მართვისა და პრიორიტეტების დასახვის ჩვევების განვითარება."
+        ],
+        resourcesNeeded: ["SMART მიზნების შაბლონები", "Growth Mindset შედარებითი პოსტერები", "აიზენჰაუერის მატრიცა"],
+        teacherSteps: [
+          "კვირა 1: 'შეცდომა სწავლის ნაწილია' – Growth Mindset გაკვეთილი. შიდა მონოლოგის ტრანსფორმაცია: 'არ გამომდის' ➔ 'ჯერ არ გამომდის, მაგრამ ვსწავლობ!'.",
+          "კვირა 2: SMART მიზნების ფორმულირება. ბურუსით მოცული სურვილების კონკრეტულ მიზნებად ქცევა.",
+          "კვირა 3: პრიორიტეტების მატრიცა (Eisenhower Matrix) – მნიშვნელოვანი vs სასწრაფო.",
+          "კვირა 4: 'წერილი მომავლის საკუთარ თავს' – წერილი, რომელიც გაიხსნება ივნისის ბოლოს."
+        ],
+        discussionPrompts: [
+          "რატომ არის სიტყვა 'ჯერ' უდიდესი ძალის მატარებელი?",
+          "რა განსხვავებაა ოცნებასა და SMART მიზანს შორის?",
+          "როგორ ვმართოთ სოციალური ქსელების დროს, როდესაც დავალებები გვაქვს?"
+        ],
+        teacherTip: "დაეხმარეთ მოსწავლეებს დიდი მიზნები დაყონ პატარა, ყოველდღიურ ნაბიჯებად (Micro-habits).",
+        warningNote: "მოერიდეთ გადაუჭრელი და არარეალური მიზნების დასახვას, რამაც შეიძლება მოსწავლეს იმედგაცრუება მოუტანოს.",
+        mediaLinks: [
+          { title: "Carol Dweck: The Power of Believing That You Can Improve (TED)", url: "https://www.ted.com/talks/carol_dweck_the_power_of_believing_that_you_can_improve" },
+          { title: "Khan Academy: Setting SMART Goals Tutorial", url: "https://www.khanacademy.org/" }
+        ],
+        template: `==================================================
+              ჩემი SMART მიზანი
+==================================================
+S (კონკრეტული): რისი მიღწევა მინდა? ________________
+M (ზომადი): როგორ გავზომავ პროგრესს? ______________
+A (მიღწევადი): რა ნაბიჯები მჭირდება? ______________
+R (რელევანტური): რატომ არის მნიშვნელოვანი? __________
+T (დროში განსაზღვრული): რა არის საბოლოო ვადა? ______`
+      },
+      {
+        id: "feb-06",
+        title: "თებერვალი: დიზაინ-აზროვნება (Design Thinking) და ინოვაციური პროექტები",
+        category: "plan",
+        categoryLabel: "10-თვიანი გეგმა",
+        emoji: "💡",
+        readTime: "8 წთ",
+        summary: "დიზაინ-აზროვნების 5 ეტაპი: ემპათია, განსაზღვრა, იდეაცია, პროტოტიპირება და ტესტირება რეალურ პროექტებში.",
+        tags: ["#თებერვალი", "#DesignThinking", "#კრეატიულობა", "#პროტოტიპირება"],
+        goals: [
+          "მოსწავლეებისთვის დიზაინ-აზროვნების 5 ეტაპის გაცნობა.",
+          "სასკოლო ან თემის რეალური პრობლემის ამოცნობა და ინოვაციური გადაჭრა.",
+          "გუნდური პროტოტიპირებისა და იდეების პრეზენტაციის (Elevator Pitch) უნარის განვითარება."
+        ],
+        resourcesNeeded: ["პროტოტიპირების მასალები (მუყაო, მაკრატელი, წებო, პლასტილინი, სკოჩი)", "Design Thinking Canvas"],
+        teacherSteps: [
+          "კვირა 1: ემპათია და პრობლემის განსაზღვრა. მოსწავლეები ატარებენ მცირე გამოკითხვას სკოლაში (მაგ. ნარჩენების სორტირება, ხმაური).",
+          "კვირა 2: იდეების გენერირება (Brainstorming & SCAMPER მეთოდი). წესი: არანაირი კრიტიკა იდეაციის ეტაპზე!",
+          "კვირა 3: პროტოტიპირება (Rapid Prototyping). ხელთარსებული მასალებით მაკეტის/პროტოტიპის შექმნა.",
+          "კვირა 4: ტესტირება და 3-წუთიანი Elevator Pitch პრეზენტაცია ჟიურის წინაშე."
+        ],
+        discussionPrompts: [
+          "რატომ არის მნიშვნელოვანი მომხმარებლის საჭიროებების გაგება პროდუქტის შექმნამდე?",
+          "რა ისწავლეთ პროტოტიპის პირველი მარცხის დროს?",
+          "როგორ გავხადოთ ჩვენი იდეა რეალურად განხორციელებადი?"
+        ],
+        teacherTip: "წაახალისეთ 'სწრაფი მარცხი' (Fail fast, learn faster). პროტოტიპირებისას მთავარია იდეის სწრაფად ტესტირება და არა იდეალური სილამაზე.",
+        warningNote: "არ ჩაერიოთ მოსწავლეთა შემოქმედებით პროცესში თავსმოხვეული იდეებით; იყავით მხოლოდ ფასილიტატორი.",
+        mediaLinks: [
+          { title: "Stanford d.school: Design Thinking Process Video", url: "https://dschool.stanford.edu/" },
+          { title: "TED-Ed: Design Thinking for Students", url: "https://www.youtube.com/watch?v=_r0VX-aU_T8" }
+        ],
+        template: `==================================================
+           DESIGN THINKING CANVAS
+==================================================
+1. პრობლემა (ვის რა უჭირს?): ______________________
+2. მომხმარებელი (ვისთვის ვქმნით?): __________________
+3. ჩვენი ინოვაციური იდეა: ________________________
+4. პროტოტიპის მასალები: ___________________________
+5. მიღებული უკუკავშირი ტესტირებისას: _________________`
+      },
+      {
+        id: "mar-07",
+        title: "მარტი: ეფექტიანი კომუნიკაცია, საჯარო გამოსვლები და დებატები",
+        category: "plan",
+        categoryLabel: "10-თვიანი გეგმა",
+        emoji: "🎤",
+        readTime: "8 წთ",
+        summary: "არგუმენტირებული მსჯელობა AREO მოდელით, სხეულის ენა, საჯარო გამოსვლის შიშის დაძლევა და მინი-დებატები.",
+        tags: ["#მარტი", "#დებატები", "#AREO", "#საჯაროგამოსვლა"],
+        goals: [
+          "საკუთარი აზრის არგუმენტირებულად და კონსტრუქციულად გამოხატვის უნარის განვითარება.",
+          "საჯარო გამოსვლის შიშის გადალახვა და სხეულის ენის ეფექტიანი გამოყენება.",
+          "სტრუქტურირებული დებატების წესების გაცნობა და ოპონენტის პატივისცემის კულტურა."
+        ],
+        resourcesNeeded: ["დებატების თემატური ბარათები", "ტაიმერი / წამზომი", "AREO სტრუქტურის სქემა"],
+        teacherSteps: [
+          "კვირა 1: AREO მოდელის შესწავლა (Assertion, Reason, Evidence, Outcome).",
+          "კვირა 2: 2-წუთიანი იმპროვიზაციული გამოსვლები სხეულის ენისა და ხმის ტემბრის მართვაზე.",
+          "კვირა 3: მინი-დებატები კარლ პოპერის ფორმატით (მაგ. 'უნდა იყოს თუ არა სასკოლო ფორმა სავალდებულო?').",
+          "კვირა 4: რეფლექსია, კონსტრუქციული უკუკავშირი და 'საუკეთესო სპიკერის' აღიარება."
+        ],
+        discussionPrompts: [
+          "რა განსხვავებაა ყვირილსა და ძლიერ არგუმენტს შორის?",
+          "როგორ მოვუსმინოთ ოპონენტს პატივისცემით, როდესაც არ ვეთანხმებით?",
+          "როგორ დავძლიოთ ნერვიულობა სცენაზე გამოსვლისას?"
+        ],
+        teacherTip: "გამოიყენეთ 2-წუთიანი ქვიშის საათი ან ტაიმერი. დროის ლიმიტი მოსწავლეებს აჩვევს აზრის მკაფიოდ და მოკლედ ჩამოყალიბებას.",
+        warningNote: "არ დაუშვათ პიროვნული შეურაცხყოფა დებატების დროს! ყურადღება გაამახვილეთ მხოლოდ არგუმენტებზე და არა ოპონენტის პიროვნებაზე.",
+        mediaLinks: [
+          { title: "TED Talk: How to speak so that people want to listen", url: "https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen" },
+          { title: "International Debate Education Association (IDEA) Rules", url: "https://idebate.org/" }
+        ],
+        template: `==================================================
+           AREO არგუმენტის კონსტრუქტორი
+==================================================
+1. Assertion (დებულება): "მე მიმაჩნია, რომ..."
+2. Reason (განმარტება): "რადგან..."
+3. Evidence (მტკიცებულება): "მაგალითად..."
+4. Outcome (დასკვნა): "შესაბამისად..."`
+      },
+      {
+        id: "apr-08",
+        title: "აპრილი: ეკო-მოქალაქეობა, მდგრადი განვითარება და მწვანე აქციები",
+        category: "plan",
+        categoryLabel: "10-თვიანი გეგმა",
+        emoji: "🌱",
+        readTime: "7 წთ",
+        summary: "გარემოსდაცვითი პასუხისმგებლობა, 3R პრინციპი (Reduce, Reuse, Recycle), ეკო-ნაკვალევი და დედამიწის დღის აქცია.",
+        tags: ["#აპრილი", "#ეკოლოგია", "#3R", "#მდგრადიგანვითარება"],
+        goals: [
+          "მოსწავლეებში გარემოსდაცვითი ცნობიერებისა და ეკოლოგიური პასუხისმგებლობის ამაღლება.",
+          "3R პრინციპის (Reduce, Reuse, Recycle) პრაქტიკაში დანერგვა.",
+          "სკოლის ეზოს ან თემის გამწვანების მინი-პროექტის განხორციელება."
+        ],
+        resourcesNeeded: ["ეკო-ნაკვალევის კალკულატორი", "ნარჩენების სორტირების ყუთები", "ნერგები / ყვავილები / მეორადი მასალები"],
+        teacherSteps: [
+          "კვირა 1: 'ჩემი ეკოლოგიური ნაკვალევი' – კითხვარი და დისკუსია რესურსების მოხმარებაზე.",
+          "კვირა 2: Upcycling ვორქშოპი – პლასტმასისა და მუყაოსგან საკლასო ნივთებისა და ქოთნების შექმნა.",
+          "კვირა 3: დედამიწის დღე (22 აპრილი) – სკოლის ეზოს გამწვანებისა და დასუფთავების აქცია.",
+          "კვირა 4: კლასის ეკო-ქარტიის შემუშავება (შუქის გამორთვა, ქაღალდის ორმხრივი გამოყენება)."
+        ],
+        discussionPrompts: [
+          "როგორ მოქმედებს ჩვენი ყოველდღიური არჩევანი პლანეტის მომავალზე?",
+          "რა არის Upcycling და როგორ გავუხანგრძლივოთ სიცოცხლე ნივთებს?",
+          "რა მცირე ნაბიჯის გადადგმა შეგვიძლია დღესვე ჩვენს სკოლაში?"
+        ],
+        teacherTip: "დადგით საკლასო ოთახში მაკულატურის და ცალკე პლასტმასის შეგროვების ყუთები. მოსწავლეები თვალსაჩინოდ დაინახავენ შეგროვებულ ნარჩენებს.",
+        warningNote: "დასუფთავების აქციის დროს მკაცრად დაიცავით უსაფრთხოების წესები (გამოიყენეთ დამცავი ხელთათმანები).",
+        mediaLinks: [
+          { title: "UN Sustainable Development Goals (SDGs) for Schools", url: "https://sdgs.un.org/" },
+          { title: "TED-Ed: Climate Change & Student Action", url: "https://ed.ted.com/" }
+        ],
+        template: `==================================================
+           ჩვენი კლასის ეკო-დაპირება
+==================================================
+[ ] ოთახიდან გასვლისას გამოვრთავთ ელექტროენერგიას.
+[ ] ონკანს არ დავტოვებთ ღიად წყლის დალევისას.
+[ ] გამოვიყენებთ მრავალჯერად წყლის ბოთლებს.
+[ ] ქაღალდს გამოვიყენებთ ორმხრივად.`
+      },
+      {
+        id: "may-09",
+        title: "მაისი: პროფესიული ორიენტაცია, მომავლის პროფესიები და IKIGAI",
+        category: "plan",
+        categoryLabel: "10-თვიანი გეგმა",
+        emoji: "🚀",
+        readTime: "8 წთ",
+        summary: "კარიერული თვითშემეცნება, IKIGAI კონცეფცია, მომავლის პროფესიები (AI, ეკო-ტექნოლოგიები) და Career Day.",
+        tags: ["#მაისი", "#კარიერა", "#IKIGAI", "#მომავლისპროფესიები"],
+        goals: [
+          "მოსწავლეთა ინტერესების, ნიჭისა და ძლიერი მხარეების (Strengths & Talents) იდენტიფიცირება.",
+          "21-ე საუკუნისა და მომავლის პროფესიების გაცნობა.",
+          "მოწვეულ პროფესიონალებთან შეხვედრა (Career Day)."
+        ],
+        resourcesNeeded: ["Holland / Gardner-ის ინტელექტის ტესტები", "IKIGAI ბარათები", "მოწვეული სპიკერები"],
+        teacherSteps: [
+          "კვირა 1: IKIGAI სქემის შევსება (რა მიყვარს + რაში ვარ ძლიერი + რა სჭირდება სამყაროს).",
+          "კვირა 2: 'გაქრობადი და ახალი პროფესიები' – პრეზენტაცია და Soft Skills-ის ანალიზი.",
+          "კვირა 3: Career Day – შეხვედრა მშობლებთან და მოწვეულ სპეციალისტებთან.",
+          "კვირა 4: 3-წუთიანი პრეზენტაციები 'ვინ მინდა ვიყო 10 წლის შემდეგ'."
+        ],
+        discussionPrompts: [
+          "რა არის Soft Skills და რატომ სჭირდება იგი ყველა პროფესიონალს?",
+          "როგორ ეხმარება ტექნოლოგიები ტრადიციული პროფესიების ტრანსფორმაციას?",
+          "რა არის ჩემი უნიკალური ნიჭი, რომელიც შემიძლია განვავითარო?"
+        ],
+        teacherTip: "მოიწვიეთ სხვადასხვა სფეროს წარმომადგენლები – მათ შორის ტექნოლოგიების, ხელოვნების, მეწარმეობისა და ხელოსნობის სფეროდან.",
+        warningNote: "არ თავსმოახვიოთ მოსწავლეებს 'პრესტიჟული' პროფესიების სტერეოტიპები. დაეხმარეთ მათ საკუთარი ინტერესების აღმოჩენაში.",
+        mediaLinks: [
+          { title: "World Economic Forum: Future of Jobs Report", url: "https://www.weforum.org/" },
+          { title: "TED Talk: Finding Your IKIGAI", url: "https://www.ted.com/talks" }
+        ],
+        template: `==================================================
+           ჩემი IKIGAI – კარიერული რუკა
+==================================================
+1. რა მიყვარს ძალიან? ____________________________
+2. რისი კეთება გამომდის კარგად? ____________________
+3. რა სჭირდება დღეს სამყაროს? ____________________
+4. ჩემი სავარაუდო მომავლის პროფესია: _______________`
+      },
+      {
+        id: "jun-10",
+        title: "ივნისი: წლიური შეჯამება, პორტფოლიოს პრეზენტაცია და დამშვიდობება",
+        category: "plan",
+        categoryLabel: "10-თვიანი გეგმა",
+        emoji: "🎓",
+        readTime: "6 წთ",
+        summary: "სასწავლო წლის შეჯამება, იანვრის წერილების გახსნა, მოსწავლის პორტფოლიოს პრეზენტაცია და ნომინაციების გადაცემა.",
+        tags: ["#ივნისი", "#შეჯამება", "#პორტფოლიო", "#დიპლომები"],
+        goals: [
+          "მთელი სასწავლო წლის განმავლობაში მიღწეული პროგრესის შეჯამება.",
+          "მოსწავლეთა პორტფოლიოების (ნამუშევრები, სერტიფიკატები, პროექტები) პრეზენტაცია.",
+          "პოზიტიური და დასახსოვრებელი დამშვიდობების გარემოს შექმნა."
+        ],
+        resourcesNeeded: ["მოსწავლეთა წლის პორტფოლიოები", "იანვრის წერილები", "ნომინაციების დიპლომები"],
+        teacherSteps: [
+          "კვირა 1: იანვარში საკუთარი თავისთვის მიწერილი წერილებისა და SMART მიზნების გახსნა.",
+          "კვირა 2: საზეიმო დაჯილდოება – პერსონალიზებული დიპლომები თითოეულ მოსწავლეს."
+        ],
+        discussionPrompts: [
+          "რა იყო ჩემი ყველაზე დიდი პიროვნული გამარჯვება ამ წელს?",
+          "რა ვისწავლე ჩემი თანაკლასელებისგან?",
+          "რა გეგმები მაქვს ზაფხულის არდადეგებისთვის?"
+        ],
+        teacherTip: "მოამზადეთ ინდივიდუალური ნომინაცია ყველა მოსწავლისთვის, რათა არცერთი მოსწავლე არ დარჩეს აღიარების გარეშე.",
+        warningNote: "ნომინაციები უნდა იყოს გულწრფელი და პოზიტიური (მაგ. 'წლის ეკო-გმირი', 'წლის ყველაზე მეგობრული').",
+        mediaLinks: [
+          { title: "Canva: Certificate & Award Templates for Schools", url: "https://www.canva.com/certificates/templates/" }
+        ],
+        template: `==================================================
+           წლის შეჯამების სერტიფიკატი
+==================================================
+ეს სერტიფიკატი გადაეცემა მოსწავლეს:
+__________________________________________________
+
+2026-2027 სასწავლო წელს გამოვლენილი:
+[ ] კრეატიულობისთვის   [ ] გუნდურობისთვის
+[ ] კრიტიკული აზროვნებისთვის [ ] ემპათიისთვის
+
+დამრიგებელი: _____________________`
+      },
+
+      /* 21st Century Skills Hub */
+      {
+        id: "skill-ct",
+        title: "კრიტიკული აზროვნება და მედიაწიგნიერება (Critical Thinking)",
+        category: "skill",
+        categoryLabel: "21-ე საუკუნის უნარი",
+        emoji: "🧠",
+        readTime: "10 წთ",
+        summary: "ფაქტისა და მოსაზრების განცალკევება, სოკრატული კითხვები, ლოგიკური ცდომილებები და CRAAP ტესტი მედიაწიგნიერებაში.",
+        tags: ["#4C", "#კრიტიკულიაზროვნება", "#მედიაწიგნიერება", "#CRAAP"],
+        goals: [
+          "ინფორმაციის ობიექტურად ანალიზისა და შეფასების უნარის განვითარება.",
+          "ფეიკ ნიუსებისა და მანიპულაციური სათაურების (Clickbait) ამოცნობა.",
+          "სოკრატული კითხვების დასმის კულტურის დამკვიდრება."
+        ],
+        resourcesNeeded: ["CRAAP ჩექლისტები", "ფაქტი vs მოსაზრების ბარათები"],
+        teacherSteps: [
+          "სავარჯიშო 1: '5 სოკრატული კითხვა'. 1) საიდან იცი? 2) რა მტკიცებულებაა? 3) რა არის ალტერნატიული აზრი? 4) რა მოხდება, თუ მცდარია? 5) რატომ გავრცელდა ახლა?",
+          "სავარჯიშო 2: 'ფაქტი თუ მოსაზრება?'. ბარათების გადანაწილება ობიექტურ და სუბიექტურ დებულებებად.",
+          "სავარჯიშო 3: CRAAP ტესტით წყაროების ვალიდაცია (Currency, Relevance, Authority, Accuracy, Purpose)."
+        ],
+        discussionPrompts: [
+          "რატომ ვრცელდება სენსაციური სიახლეები უფრო სწრაფად, ვიდრე გადამოწმებული ფაქტები?",
+          "როგორ მოქმედებს ჩვენი ემოციები იმაზე, თუ რისი გვჯერა ინტერნეტში?"
+        ],
+        teacherTip: "ატარეთ 'ფეიკ ნიუსების დეტექტივის' სესიები ყოველთვიურად რეალური ახალი ამბების მაგალითზე.",
+        warningNote: "ასწავლეთ მოსწავლეებს კრიტიკული აზროვნება და არა ცინიკური უნდობლობა ყველაფრის მიმართ.",
+        mediaLinks: [
+          { title: "TED-Ed: How to spot a fake news story", url: "https://www.youtube.com/watch?v=AkwWcHekMdo" },
+          { title: "FactCheck.org Educational Resources", url: "https://www.factcheck.org/" }
+        ],
+        template: `==================================================
+        CRAAP ტესტი – წყაროს სანდოობის შეფასება
+==================================================
+1. Currency (სიახლე): როდის გამოქვეყნდა ინფორმაცია?
+2. Relevance (რელევანტურობა): პასუხობს თუ არა კითხვას?
+3. Authority (ავტორიტეტი): ვინ არის ავტორი?
+4. Accuracy (სიზუსტე): არის თუ არა მითითებული წყაროები?
+5. Purpose (მიზანი): ინფორმირება თუ მანიპულირება?`
+      },
+      {
+        id: "skill-cr",
+        title: "კრეატიულობა და ინოვაციური პრობლემის გადაჭრა (Creativity)",
+        category: "skill",
+        categoryLabel: "21-ე საუკუნის უნარი",
+        emoji: "🎨",
+        readTime: "10 წთ",
+        summary: "არასტანდარტული აზროვნება, SCAMPER მოდელი, 6 მოაზროვნე ქუდი და დივერგენტული იდეების გენერირება.",
+        tags: ["#4C", "#კრეატიულობა", "#SCAMPER", "#6ქუდი"],
+        goals: [
+          "შაბლონური აზროვნებისგან (Out of the Box) გათავისუფლება.",
+          "SCAMPER და 6 მოაზროვნე ქუდის მეთოდოლოგიების პრაქტიკაში გამოყენება.",
+          "პრობლემის შესაძლებლობად გარდაქმნა."
+        ],
+        resourcesNeeded: ["6 ქუდის ბარათები", "SCAMPER ჩექლისტი"],
+        teacherSteps: [
+          "სავარჯიშო 1: SCAMPER მეთოდი. ნივთის/იდეის ჩანაცვლება (Substitute), გაერთიანება (Combine), ადაპტირება (Adapt), შეცვლა (Modify), სხვა გამოყენება (Put to another use), ამოღება (Eliminate), შებრუნება (Reverse).",
+          "სავარჯიშო 2: 6 მოაზროვნე ქუდი (Edward de Bono). თეთრი (ფაქტები), წითელი (ემოციები), შავი (რისკები), ყვითელი (სარგებელი), მწვანე (კრეატივი), ლურჯი (პროცესი).",
+          "სავარჯიშო 3: ალტერნატიული გამოყენების ტესტი (Guilford Test) – 3 წუთში 15 უჩვეულო გამოყენება აგურისთვის."
+        ],
+        discussionPrompts: [
+          "რატომ გვეხმარება შავი ქუდი (რისკების დანახვა) კრეატიულობის გაუმჯობესებაში?",
+          "როგორ გავხადოთ ჩვეულებრივი ნივთი ინოვაციური?"
+        ],
+        teacherTip: "იდეაციის ეტაპზე კატეგორიულად აკრძალეთ კრიტიკა! ნებისმიერი 'გიჟური' იდეა უნდა ჩაიწეროს.",
+        warningNote: "კრეატიულობა ვარჯიშობადია; ნუ იტყვით, რომ ზოგი მოსწავლე 'არ არის კრეატიული'.",
+        mediaLinks: [
+          { title: "Edward de Bono: 6 Thinking Hats Explained", url: "https://www.debonogroup.com/" },
+          { title: "TED-Ed: Tales of Creativity and Play", url: "https://www.ted.com/playlists/20/tales_of_creativity_and_play" }
+        ],
+        template: `==================================================
+           6 მოაზროვნე ქუდის ბარათი
+==================================================
+[⚪ თეთრი - ფაქტები] [🔴 წითელი - ემოციები]
+[⚫ შავი - რისკები] [🟡 ყვითელი - სარგებელი]
+[🟢 მწვანე - კრეატივი] [🔵 ლურჯი - პროცესი]`
+      },
+      {
+        id: "skill-co",
+        title: "თანამშრომლობა და გუნდური მუშაობა (Collaboration)",
+        category: "skill",
+        categoryLabel: "21-ე საუკუნის უნარი",
+        emoji: "🤝",
+        readTime: "9 წთ",
+        summary: "Belbin-ის გუნდური როლები, მარშმელოუს გამოწვევა, Jigsaw სწავლების მეთოდი და კონსენსუსის მიღწევა.",
+        tags: ["#4C", "#თანამშრომლობა", "#გუნდურიმუშაობა", "#Jigsaw"],
+        goals: [
+          "გუნდში როლების სამართლიანი გადანაწილება.",
+          "აქტიური მოსმენა და ყველა წევრის ჩართულობა.",
+          "საერთო მიზანზე ორიენტირება."
+        ],
+        resourcesNeeded: ["მარშმელოუს გამოწვევის ნაკრები (20 სპაგეტი, 1მ სკოჩი, 1მ ძაფი, 1 მარშმელოუ)", "შეფასების რუბრიკები"],
+        teacherSteps: [
+          "სავარჯიშო 1: მარშმელოუს გამოწვევა (The Marshmallow Challenge). 18 წუთში ყველაზე მაღალი კოშკის აგება.",
+          "სავარჯიშო 2: Jigsaw (ფაზლის) მეთოდი. თემა იყოფა 4 ნაწილად, მოსწავლეები ხდებიან ექსპერტები და ასწავლიან ერთმანეთს.",
+          "სავარჯიშო 3: გუნდური შეთანხმების რუბრიკა."
+        ],
+        discussionPrompts: [
+          "რა როლი გქონდათ გუნდში და როგორ დაეხმარეთ საერთო მიზანს?",
+          "რა მოხდა, როდესაც პროტოტიპი ჩამოიშალა და როგორ იმოქმედეთ?"
+        ],
+        teacherTip: "გუნდები დააკომპლექტეთ შერეული უნარების მიხედვით და არა მხოლოდ ახლო მეგობრებით.",
+        warningNote: "ყურადღება მიაქციეთ, რომ გუნდში ერთმა დომინანტმა წევრმა არ გადაფაროს სხვების ხმა.",
+        mediaLinks: [
+          { title: "Tom Wujec: Build a tower, build a team (TED)", url: "https://www.ted.com/talks/tom_wujec_build_a_tower_build_a_team" },
+          { title: "Jigsaw Classroom Official Pedagogical Guide", url: "https://www.jigsaw.org/" }
+        ],
+        template: `==================================================
+        გუნდური თანამშრომლობის თვითშეფასება
+==================================================
+[ ] 1. იდეები გავუზიარე გუნდს პატივისცემით.
+[ ] 2. ყურადღებით მოვუსმინე ყველას.
+[ ] 3. შევასრულე ჩემი დავალება.
+[ ] 4. დავეხმარე თანაგუნდელს.`
+      },
+      {
+        id: "skill-cm",
+        title: "კომუნიკაცია და სოციალურ-ემოციური სწავლება (Communication & SEL)",
+        category: "skill",
+        categoryLabel: "21-ე საუკუნის უნარი",
+        emoji: "💬",
+        readTime: "9 წთ",
+        summary: "CASEL-ის 5 კომპეტენცია, ემოციური ჩექ-ინი, 4-7-8 სუნთქვის ტექნიკა და არა-ვერბალური კომუნიკაცია.",
+        tags: ["#4C", "#SEL", "#ემოციურიინტელექტი", "#კომუნიკაცია"],
+        goals: [
+          "თვითცნობიერებისა და ემოციური რეგულაციის განვითარება.",
+          "ემპათიური და ჯანსაღი კომუნიკაციის დამკვიდრება.",
+          "სტრესის მართვის ტექნიკების სწავლება."
+        ],
+        resourcesNeeded: ["ემოციური თერმომეტრი", "SEL სამუშაო ბარათები"],
+        teacherSteps: [
+          "სავარჯიშო 1: ემოციური თერმომეტრი (1-დან 5-მდე განწყობის ჩექ-ინი).",
+          "სავარჯიშო 2: არა-ვერბალური კომუნიკაცია (Charades) – ემოციების გამოხატვა უსიტყვოდ.",
+          "სავარჯიშო 3: 4-7-8 სუნთქვითი რელაქსაცია სტრესის დასაძლევად."
+        ],
+        discussionPrompts: [
+          "როგორ ეხმარება საკუთარი ემოციების დასახელება მათ მართვაში?",
+          "რა არის აქტიური მოსმენა და როგორ ვუჩვენოთ თანამოსაუბრეს, რომ ვუსმენთ?"
+        ],
+        teacherTip: "დაიწყეთ დილა 2-წუთიანი ემოციური ჩექ-ინით. ეს გეხმარებათ გაიგოთ კლასის ენერგიის დონე.",
+        warningNote: "ნუ აიძულებთ მოსწავლეს საჯაროდ ისაუბროს პირად ემოციებზე, თუ იგი მზად არ არის.",
+        mediaLinks: [
+          { title: "CASEL Official SEL Framework", url: "https://casel.org/" },
+          { title: "TED-Ed: The Importance of Emotional Intelligence", url: "https://ed.ted.com/" }
+        ],
+        template: `==================================================
+           ჩემი ემოციური ჩექ-ინი
+==================================================
+1. როგორ ვგრძნობ თავს ახლა?
+   [ ] ბედნიერი  [ ] მშვიდი  [ ] ნერვიული  [ ] გაბრაზებული
+2. 3 ღრმა ჩასუნთქვა (4-7-8 ტექნიკა):
+   - ჩასუნთქვა (4წ) -> შეკავება (7წ) -> ამოსუნთქვა (8წ)`
+      },
+
+      /* Practical Templates & Tools */
+      {
+        id: "tmpl-charter",
+        title: "შაბლონი: კლასის ქარტია და თანაცხოვრების შეთანხმება",
+        category: "template",
+        categoryLabel: "მზა შაბლონი",
+        emoji: "📜",
+        readTime: "5 წთ",
+        summary: "კლასის ქარტიის ოფიციალური შაბლონი პოზიტიური წესებით, ღირებულებებითა და ხელმოწერების სექციით.",
+        tags: ["#შაბლონი", "#ქარტია", "#წესები", "#კლასისმართვა"],
+        goals: ["კლასში უსაფრთხო და პოზიტიური წესების დამკვიდრება."],
+        resourcesNeeded: ["A1 პოსტერი ან დაბეჭდილი შაბლონი"],
+        teacherSteps: ["შაბლონის შევსება მოსწავლეთა ჩართულობით და ხელმოწერები."],
+        teacherTip: "გამოაკარით ქარტია თვალსაჩინო ადგილას!",
+        warningNote: "წესები პერიოდულად გადახედეთ და განაახლეთ.",
+        mediaLinks: [
+          { title: "Classroom Charter Best Practices", url: "https://www.rulerapproach.org/" }
+        ],
+        template: `===================================================================
+                   📜 ჩვენი კლასის ქარტია 📜
+===================================================================
+სკოლა: _______________________ | კლასი: _______ | წელი: 2026-2027
+
+ჩვენ, ამ კლასის მოსწავლეები და დამრიგებელი, ვთანხმდებით:
+
+1. ურთიერთპატივისცემა და ემპათია
+   - პატივს ვცემთ ერთმანეთის განსხვავებულ აზრსა და ინდივიდუალობას.
+   - არ ვიყენებთ დაცინვასა და იარლიყებს.
+
+2. მოსმენა და კომუნიკაცია
+   - ვუსმენთ მოლაპარაკეს შეწყვეტინების გარეშე.
+   - აზრს გამოვთქვამთ მშვიდად და არგუმენტირებულად.
+
+3. თანამშრომლობა და მხარდაჭერა
+   - ვეხმარებით თანაკლასელს, როდესაც მას უჭირს.
+   - სიხარულით ვნაწილდებით ჯგუფურ დავალებებში.
+
+4. პასუხისმგებლობა და გარემოზე ზრუნვა
+   - ვინარჩუნებთ სისუფთავეს საკლასო ოთახში.
+   - დროულად მოვდივართ გაკვეთილებზე.
+
+ხელმოწერები:
+მოსწავლეები: _______________    დამრიგებელი: _______________`
+      },
+      {
+        id: "tmpl-parent",
+        title: "შაბლონი: მშობელთა კრების დღის წესრიგი და ოქმი",
+        category: "template",
+        categoryLabel: "მზა შაბლონი",
+        emoji: "📋",
+        readTime: "5 წთ",
+        summary: "მშობელთა კრების ეფექტიანი დღის წესრიგის, განხილული საკითხებისა და გადაწყვეტილებების ოფიციალური ოქმი.",
+        tags: ["#შაბლონი", "#მშობელთაინფორმირება", "#ოქმი", "#დღისწესრიგი"],
+        goals: ["მშობლებთან კონსტრუქციული პარტნიორობის დამყარება."],
+        resourcesNeeded: ["დაბეჭდილი ოქმის ფორმა"],
+        teacherSteps: ["დღის წესრიგის გაცნობა, ოქმის წარმოება და ხელმოწერები."],
+        teacherTip: "ყურადღება გაამახვილეთ კლასის საერთო წარმატებებზე.",
+        warningNote: "ინდივიდუალური პრობლემები განიხილეთ მხოლოდ პირისპირ.",
+        mediaLinks: [
+          { title: "Parent-Teacher Partnership Guide", url: "https://www.edutopia.org/" }
+        ],
+        template: `===================================================================
+                📋 მშობელთა კრების ოქმი #___ 📋
+===================================================================
+თარიღი: ____________ | დრო: _____ | კლასი: ____ | ესწრება: ____ მშობელი
+
+1. დღის წესრიგი:
+   1.1. კლასის საერთო აკადემიური და სოციალური პროგრესი
+   1.2. 21-ე საუკუნის 4C უნარების თემატიკა
+   1.3. დაგეგმილი ექსკურსიები და პროექტები
+   1.4. მშობელთა შეკითხვები და წინადადებები
+
+2. განხილული საკითხები და მიღებული გადაწყვეტილებები:
+   - საკითხი 1: _____________________________________________
+   - გადაწყვეტილება: _________________________________________
+
+ოქმის შემდგენელი: ____________________ [ხელმოწერა]`
+      },
+      {
+        id: "tmpl-student-1on1",
+        title: "შაბლონი: 1-on-1 ინდივიდუალური შეხვედრის ბარათი მოსწავლესთან",
+        category: "template",
+        categoryLabel: "მზა შაბლონი",
+        emoji: "🗣️",
+        readTime: "4 წთ",
+        summary: "მოსწავლესთან ინდივიდუალური შეხვედრის პროტოკოლი: ემოციური განწყობა, ძლიერი მხარეები, გამოწვევები და სამოქმედო გეგმა.",
+        tags: ["#შაბლონი", "#1on1", "#ინდივიდუალურიშეხვედრა", "#მხარდაჭერა"],
+        goals: ["მოსწავლესთან ნდობაზე დაფუძნებული ურთიერთობის დამყარება."],
+        resourcesNeeded: ["ინდივიდუალური ბარათი"],
+        teacherSteps: ["მშვიდი დიალოგი, ღია კითხვები და შეთანხმებული სამოქმედო გეგმა."],
+        teacherTip: "იყავით ყურადღებიანი მსმენელი.",
+        warningNote: "დაიცავით კონფიდენციალურობა.",
+        mediaLinks: [
+          { title: "Student Mentoring & 1-on-1 Dialogue Best Practices", url: "https://www.mentoring.org/" }
+        ],
+        template: `===================================================================
+          🗣️ მოსწავლესთან ინდივიდუალური შეხვედრის ბარათი
+===================================================================
+მოსწავლე: _______________________ | თარიღი: __________ | კლასი: ____
+
+1. ემოციური განწყობა: "როგორ გრძნობ თავს კლასში ამ ბოლო დროს?"
+   ________________________________________________________________
+
+2. ძლიერი მხარეები: "რომელ საგანში/აქტივობაში გრძნობ თავს თავდაჯერებულად?"
+   ________________________________________________________________
+
+3. არსებული გამოწვევები: "ხომ არ არის რამე, რაც გიჭირს ან გძაბავს?"
+   ________________________________________________________________
+
+4. სამოქმედო გეგმა და მხარდაჭერა:
+   - მოსწავლის ნაბიჯი: _________________________________________
+   - დამრიგებლის მხარდაჭერა: __________________________________`
+      },
+      {
+        id: "tmpl-excursion",
+        title: "შაბლონი: სასკოლო ექსკურსიის საორგანიზაციო გეგმა & ჩექლისტი",
+        category: "template",
+        categoryLabel: "მზა შაბლონი",
+        emoji: "🚌",
+        readTime: "5 წთ",
+        summary: "ექსკურსიის უსაფრთხოების, მშობელთა თანხმობების, მარშრუტისა და არაფორმალური აქტივობების კომპლექსური ჩექლისტი.",
+        tags: ["#შაბლონი", "#ექსკურსია", "#უსაფრთხოება", "#არაფორმალურიგანათლება"],
+        goals: ["ექსკურსიის უსაფრთხოდ და საგანმანათლებლად ორგანიზება."],
+        resourcesNeeded: ["საპასუხისმგებლო ჩექლისტი, მშობელთა თანხმობის ფორმები"],
+        teacherSteps: ["დოკუმენტაციის შეგროვება 1 კვირით ადრე, ინსტრუქტაჟი და განრიგი."],
+        teacherTip: "ჩართეთ მოსწავლეები თამაშების ორგანიზებაში.",
+        warningNote: "შეამოწმეთ პირველადი დახმარების აფთიაქი.",
+        mediaLinks: [
+          { title: "School Field Trip Safety & Planning Checklist", url: "https://www.naesp.org/" }
+        ],
+        template: `===================================================================
+         🚌 სასკოლო ექსკურსიის საორგანიზაციო გეგმა & ჩექლისტი
+===================================================================
+ლოკაცია: _________________ | თარიღი: _______ | კლასი: ____
+
+[ ] დირექციის წერილობითი ნებართვა
+[ ] მშობელთა თანხმობის ფორმები (100% შეგროვილი)
+[ ] ტრანსპორტის ტექნიკური გამართულობის დოკუმენტაცია
+[ ] პირველადი სამედიცინო დახმარების ჩანთა (First Aid Kit)
+[ ] მოსწავლეთა სია საკონტაქტო ნომრებითა და ალერგიების აღნიშვნით
+
+დღის განრიგი:
+08:30 შეკრება -> 11:00 ობიექტის დათვალიერება -> 13:30 პიკნიკი & თამაშები`
+      }
+    ];
+
+    // State
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let currentActiveResource = null;
+
+    // DOM Elements
+    const cardsGrid = document.getElementById('cardsGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const counterInfo = document.getElementById('counterInfo');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const btnCloseModal = document.getElementById('btnCloseModal');
+    const btnCloseFooter = document.getElementById('btnCloseFooter');
+    const btnCopyTemplate = document.getElementById('btnCopyTemplate');
+    const btnPrintModal = document.getElementById('btnPrintModal');
+    const toast = document.getElementById('toast');
+
+    // Render Cards Grid
+    function renderCards() {
+      const filtered = RESOURCE_DATA.filter(item => {
+        const matchesCategory = (currentCategory === 'all') || (item.category === currentCategory);
+        const searchLower = currentSearch.toLowerCase();
+        const matchesSearch = item.title.toLowerCase().includes(searchLower) ||
+                              item.summary.toLowerCase().includes(searchLower) ||
+                              item.tags.some(tag => tag.toLowerCase().includes(searchLower));
+        return matchesCategory && matchesSearch;
+      });
+
+      counterInfo.textContent = `ნაჩვენებია ${filtered.length} რესურსი ${RESOURCE_DATA.length}-დან`;
+
+      if (filtered.length === 0) {
+        cardsGrid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 1rem; color: var(--text-muted);">
+            <div style="font-size: 3.5rem; margin-bottom: 1rem;">🔍</div>
+            <h3 style="font-size: 1.3rem; color: var(--text-main);">რესურსი ვერ მოიძებნა</h3>
+            <p style="margin-top: 0.5rem;">სცადეთ სხვა საძიებო სიტყვა ან შეცვალეთ კატეგორიის ფილტრი.</p>
+          </div>
+        `;
+        return;
+      }
+
+      cardsGrid.innerHTML = filtered.map((item, index) => {
+        let catClass = 'cat-plan';
+        if (item.category === 'skill') catClass = 'cat-skill';
+        if (item.category === 'template') catClass = 'cat-template';
+
+        return `
+          <div class="card" data-id="${item.id}" style="animation-delay: ${index * 0.05}s;">
+            <div>
+              <div class="card-header">
+                <div class="card-icon">${item.emoji}</div>
+                <span class="cat-tag ${catClass}">${item.categoryLabel}</span>
+              </div>
+              <div class="card-body">
+                <h3>${item.title}</h3>
+                <p>${item.summary}</p>
+                <div class="card-tags">
+                  ${item.tags.map(t => `<span class="tag-item">${t}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="read-time">⏱️ ${item.readTime}</span>
+              <button class="btn-read" onclick="openModal('${item.id}')">
+                ვრცლად ➔
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Modal Operations
+    function openModal(id) {
+      const item = RESOURCE_DATA.find(r => r.id === id);
+      if (!item) return;
+
+      currentActiveResource = item;
+
+      document.getElementById('modalEmoji').textContent = item.emoji;
+      document.getElementById('modalTitle').textContent = item.title;
+      
+      const badge = document.getElementById('modalBadge');
+      badge.textContent = item.categoryLabel;
+      badge.className = 'cat-tag ' + (item.category === 'plan' ? 'cat-plan' : item.category === 'skill' ? 'cat-skill' : 'cat-template');
+      
+      document.getElementById('modalTime').textContent = `⏱️ ${item.readTime}`;
+
+      const goalsHTML = item.goals.map(g => `<li>${g}</li>`).join('');
+      const resourcesHTML = item.resourcesNeeded.map(r => `<li>${r}</li>`).join('');
+      
+      let stepsHTML = '';
+      if (item.teacherSteps) {
+        stepsHTML = item.teacherSteps.map(s => `<li>${s}</li>`).join('');
+      } else if (item.steps) {
+        stepsHTML = item.steps.map(s => `<li>${s}</li>`).join('');
+      }
+
+      let discussionHTML = '';
+      if (item.discussionPrompts && item.discussionPrompts.length > 0) {
+        discussionHTML = `
+          <div class="modal-section">
+            <h4>❓ სადისკუსიო კითხვები მოსწავლეებთან</h4>
+            <ul>${item.discussionPrompts.map(q => `<li>${q}</li>`).join('')}</ul>
+          </div>
+        `;
+      }
+
+      let tipHTML = '';
+      if (item.teacherTip) {
+        tipHTML = `
+          <div class="callout callout-tip">
+            <strong>💡 რჩევა დამრიგებელს:</strong> ${item.teacherTip}
+          </div>
+        `;
+      }
+
+      let warningHTML = '';
+      if (item.warningNote) {
+        warningHTML = `
+          <div class="callout callout-warning">
+            <strong>⚠️ გაითვალისწინეთ:</strong> ${item.warningNote}
+          </div>
+        `;
+      }
+
+      let mediaHTML = '';
+      if (item.mediaLinks && item.mediaLinks.length > 0) {
+        mediaHTML = `
+          <div class="callout callout-media">
+            <strong>🎥 ანიმაცია / ვიდეო / საპრეზენტაციო ბმულები:</strong>
+            <ul style="margin-top: 0.5rem;">
+              ${item.mediaLinks.map(m => `<li><a href="${m.url}" target="_blank" rel="noopener noreferrer">${m.title} 🔗</a></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="modal-section">
+          <h4>🎯 მთავარი მიზნები</h4>
+          <ul>${goalsHTML}</ul>
+        </div>
+
+        <div class="modal-section">
+          <h4>🛠️ საჭირო რესურსები</h4>
+          <ul>${resourcesHTML}</ul>
+        </div>
+
+        <div class="modal-section">
+          <h4>📋 ნაბიჯ-ნაბიჯ სტრატეგია და აქტივობები</h4>
+          <ul>${stepsHTML}</ul>
+        </div>
+
+        ${discussionHTML}
+        ${tipHTML}
+        ${warningHTML}
+        ${mediaHTML}
+
+        <div class="modal-section">
+          <h4>📑 მზა შაბლონი / სამუშაო ფურცელი (Copyable)</h4>
+          <div class="template-box" id="templateText">${item.template}</div>
+        </div>
+      `;
+
+      modalBackdrop.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('active');
+      document.body.style.overflow = '';
+      currentActiveResource = null;
+    }
+
+    // Toast Notification
+    function showToast(msg) {
+      toast.querySelector('span:last-child').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // Copy Template
+    btnCopyTemplate.addEventListener('click', () => {
+      if (!currentActiveResource) return;
+      const textToCopy = currentActiveResource.template;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showToast('შაბლონი წარმატებით დაკოპირდა!');
+        }).catch(() => {
+          fallbackCopy(textToCopy);
+        });
+      } else {
+        fallbackCopy(textToCopy);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('შაბლონი წარმატებით დაკოპირდა!');
+    }
+
+    // Print
+    btnPrintModal.addEventListener('click', () => {
+      window.print();
+    });
+
+    // Search & Filters
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderCards();
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.category;
+        renderCards();
+      });
+    });
+
+    btnCloseModal.addEventListener('click', closeModal);
+    btnCloseFooter.addEventListener('click', closeModal);
+    
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalBackdrop.classList.contains('active')) {
+        closeModal();
+      }
+    });
+
+    // Init
+    renderCards();
+  </script>
+</body>
+</html>
